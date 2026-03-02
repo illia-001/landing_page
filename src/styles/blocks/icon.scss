@@ -1,0 +1,63 @@
+.icon {
+  display: block;
+  width: $icon-size-mb;
+  height: $icon-size-mb;
+  background-size: cover;
+  background-position: center;
+
+  @include hover(transform, $scale);
+
+  @include on-tablet {
+    height: $icon-size-pc;
+    width: $icon-size-pc;
+  }
+
+  &--phone {
+    background-image: url(../images/icons/icon-phone.png);
+
+    &::before {
+      content: '+1 234 555-55-55';
+      position: absolute;
+      right: calc(100% + 8px);
+      
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: $icon-size-mb;
+      width: 110px;
+
+      color: $text-color;
+      font-size: 12px;
+      font-family: $hover-phone-number-font;
+      text-align: center;
+      line-height: 100%;
+
+      transition: all 0.3s;
+      transform-origin: right;
+      transform: translateX(15%);
+      opacity: 0;
+
+      @include on-tablet {
+        height: $icon-size-pc;
+      }
+    }
+
+    &:hover::before {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  &--menu {
+    background-image: url(../images/icons/icon-menu.png);
+    transition: all $duration;
+
+    &:hover {
+      background-image: url(../images/icons/hover-icon-menu.png);
+    }
+  }
+
+  &--close {
+    background-image: url(../images/icons/icon-close.png);
+  }
+}
